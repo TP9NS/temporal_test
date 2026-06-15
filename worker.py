@@ -2,8 +2,8 @@ import asyncio
 from temporalio.client import Client
 from temporalio.worker import Worker
 
-from workflows import GreetingWorkflow
-from activities import say_hello, say_goodbye
+from workflows import OrderWorkflow
+from activities import check_stock, process_payment, request_shipment, send_confirmation
 
 
 async def main():
@@ -11,12 +11,14 @@ async def main():
 
     worker = Worker(
         client,
-        task_queue="greeting-queue",
-        workflows=[GreetingWorkflow],
-        activities=[say_hello, say_goodbye],
+        task_queue="order-queue",
+        workflows=[OrderWorkflow],
+        activities=[check_stock, process_payment, request_shipment, send_confirmation],
+        max_concurrent_activities=10,    # 동시에 처리할 Activity 수
+        max_concurrent_workflow_tasks=5, # 동시에 처리할 Workflow 수
     )
 
-    print("Worker started. Listening on task_queue='greeting-queue'...")
+    print("Worker 시작. 주문 대기 중...")
     await worker.run()
 
 
