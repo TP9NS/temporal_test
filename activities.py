@@ -8,7 +8,7 @@ async def check_stock(item: str) -> dict:
     print(f"재고 확인 중: {item}")
     await asyncio.sleep(1)
 
-    stock = random.randint(0, 5)
+    stock = random.randint(0, 1)
     if stock == 0:
         raise Exception(f"재고 없음: {item}")
 
@@ -21,7 +21,7 @@ async def process_payment(order_id: str, amount: int) -> dict:
     await asyncio.sleep(2)
 
     # 20% 확률로 결제 실패 (Temporal 재시도 확인용)
-    if random.random() < 0.9:
+    if random.random() < 0.5:
         raise Exception("결제 서버 일시 오류 — 재시도 필요")
 
     return {"order_id": order_id, "amount": amount, "status": "paid"}
